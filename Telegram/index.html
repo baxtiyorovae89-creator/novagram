@@ -1,0 +1,130 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NovaGram</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="top">
+      <h2>✈ NovaGram</h2>
+      <div class="top-actions">
+        <button id="settingsBtn" aria-label="Sozlamalar">⚙</button>
+        <button id="addContactBtn" aria-label="Kontakt qo‘shish">＋</button>
+        <button id="themeBtn">🌙</button>
+      </div>
+    </div>
+
+    <input id="search" placeholder="🔍 Qidirish...">
+
+    <div id="contacts"></div>
+  </aside>
+
+  <main class="chat">
+    <header>
+      <div id="avatar" class="avatar"></div>
+      <div class="header-info">
+        <h3 id="name"></h3>
+        <small id="status">online</small>
+      </div>
+      <div class="chat-actions">
+        <button id="callBtn" type="button" aria-label="Qo‘ng‘iroq qilish">☎</button>
+        <button id="videoCallBtn" type="button" aria-label="Video qo‘ng‘iroq">●</button>
+      </div>
+    </header>
+
+    <section id="messages"></section>
+
+    <div id="emojiBox" class="emoji-box hidden">
+      <div class="picker-tabs">
+        <button type="button" id="emojiTab" class="picker-tab active">Emoji</button>
+        <button type="button" id="stickerTab" class="picker-tab">Sticker</button>
+      </div>
+      <div id="pickerItems" class="picker-items"></div>
+    </div>
+
+    <form id="chatForm">
+      <input type="file" id="imageInput" accept="image/*" hidden>
+      <button type="button" id="imageBtn" aria-label="Rasm yuborish">📎</button>
+      <button type="button" id="emojiBtn" aria-label="Emoji va stickerlar">😊</button>
+      <input id="message" placeholder="Xabar yozing..."
+             autocomplete="off">
+      <button type="submit" class="send">➤</button>
+    </form>
+  </main>
+
+  <div id="settingsPanel" class="settings-panel hidden" aria-label="Sozlamalar">
+    <div class="settings-header">
+      <button id="closeSettingsBtn" type="button" aria-label="Sozlamalarni yopish">‹</button>
+      <h3>Sozlamalar</h3>
+    </div>
+
+    <div class="profile-block">
+      <button id="profilePhotoBtn" class="profile-avatar" type="button" aria-label="Profil rasmini o‘zgartirish">
+        <span id="profileInitial">M</span>
+        <img id="profilePhotoPreview" alt="Profil rasmi">
+        <span class="camera-badge">📷</span>
+      </button>
+      <input id="profilePhotoInput" type="file" accept="image/*" hidden>
+      <strong id="profileNamePreview">Mening profilim</strong>
+      <small id="profileUsernamePreview">@novagram</small>
+    </div>
+
+    <div class="story-row">
+      <button id="addStoryBtn" type="button">
+        <span class="story-plus">＋</span>
+        <span>Istorya qo‘shish</span>
+      </button>
+      <div id="storyPreview" class="story-preview hidden"></div>
+      <input id="storyInput" type="file" accept="image/*" hidden>
+    </div>
+
+    <form id="profileForm" class="settings-form">
+      <label for="profileNameInput">Profil nomi</label>
+      <input id="profileNameInput" maxlength="30" autocomplete="off" required>
+      <label for="profileUsernameInput">Foydalanuvchi nomi</label>
+      <input id="profileUsernameInput" maxlength="30" autocomplete="off" placeholder="@novagram">
+      <button type="submit" class="primary-button">Profilni saqlash</button>
+    </form>
+  </div>
+
+  <div id="callOverlay" class="call-overlay hidden" role="dialog" aria-modal="true" aria-label="Qo‘ng‘iroq">
+    <div class="call-glow"></div>
+    <div class="call-avatar-wrap">
+      <div id="callAvatar" class="call-avatar"></div>
+    </div>
+    <h2 id="callName">Kontakt</h2>
+    <p id="callStatus">Qo‘ng‘iroq ulanmoqda...</p>
+    <div class="call-actions">
+      <button id="micBtn" type="button" aria-label="Mikrofon">🎙</button>
+      <button id="speakerBtn" type="button" aria-label="Karnay">🔊</button>
+      <button id="hangupBtn" class="hangup" type="button" aria-label="Qo‘ng‘iroqni tugatish">☎</button>
+    </div>
+  </div>
+
+  <div id="contactModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="modal-card">
+      <h3 id="contactModalTitle">Yangi kontakt</h3>
+      <form id="contactForm">
+        <input type="hidden" id="contactId">
+        <label for="contactName">Ism</label>
+        <input id="contactName" maxlength="30" placeholder="Kontakt ismi" autocomplete="off" required>
+        <label for="contactPhone">Telefon raqami</label>
+        <input id="contactPhone" type="tel" maxlength="25" placeholder="+998 90 123 45 67" autocomplete="tel">
+        <label for="contactColor">Avatar rangi</label>
+        <input id="contactColor" type="color" value="#229ed9">
+        <div class="modal-actions">
+          <button type="button" id="cancelContactBtn" class="secondary-button">Bekor qilish</button>
+          <button type="submit" class="primary-button">Saqlash</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
